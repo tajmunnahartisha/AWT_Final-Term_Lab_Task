@@ -5,9 +5,16 @@ interface DashboardHeaderProps {
   tagline?: string
   totalStudents: number
   avgGpa: string | number
+  favoritesCount?: number
 }
 
-function DashboardHeader({ title, tagline, totalStudents, avgGpa }: DashboardHeaderProps) {
+function DashboardHeader({
+  title,
+  tagline,
+  totalStudents,
+  avgGpa,
+  favoritesCount = 0,
+}: DashboardHeaderProps) {
   return (
     <header className="header">
       <div className="header__inner">
@@ -32,6 +39,7 @@ function DashboardHeader({ title, tagline, totalStudents, avgGpa }: DashboardHea
         <div className="header__stats">
           <StatBadge label="Students" value={totalStudents} variant="header" />
           <StatBadge label="Avg GPA" value={avgGpa} variant="header" />
+          <StatBadge label="Favorites" value={favoritesCount} variant="header" />
         </div>
       </div>
     </header>
