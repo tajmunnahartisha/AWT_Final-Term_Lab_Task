@@ -1,0 +1,41 @@
+import StatBadge from './StatBadge'
+
+interface DashboardHeaderProps {
+  title: string
+  tagline?: string
+  totalStudents: number
+  avgGpa: string | number
+}
+
+function DashboardHeader({ title, tagline, totalStudents, avgGpa }: DashboardHeaderProps) {
+  return (
+    <header className="header">
+      <div className="header__inner">
+        <div className="header__top">
+          <div>
+            <h1 className="header__title">{title}</h1>
+            <p className="header__tagline">{tagline}</p>
+          </div>
+
+          <div className="header__actions">
+            <nav className="nav">
+              <ul>
+                <li><a href="#dashboard" className="active">Dashboard</a></li>
+                <li><a href="#students">Students</a></li>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#reports">Reports</a></li>
+              </ul>
+            </nav>
+          </div>
+        </div>
+
+        <div className="header__stats">
+          <StatBadge label="Students" value={totalStudents} variant="header" />
+          <StatBadge label="Avg GPA" value={avgGpa} variant="header" />
+        </div>
+      </div>
+    </header>
+  )
+}
+
+export default DashboardHeader
