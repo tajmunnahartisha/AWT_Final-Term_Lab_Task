@@ -135,3 +135,72 @@ body {
 }
 .card__favorite:hover { transform: scale(1.2); }
 .card__favorite--active { color: var(--color-accent); }
+[data-theme='dark'] {
+  --color-bg: #0f172a;
+  --color-surface: #1e293b;
+  --color-text: #f1f5f9;
+  --color-text-muted: #94a3b8;
+  --color-border: #334155;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+.theme-toggle {
+  padding: 8px 16px; border-radius: 999px; cursor: pointer; font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.15); color: #fff;
+}
+.theme-toggle:hover { background: rgba(255, 255, 255, 0.3); }
+
+.panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-lg);
+  transition: background 0.3s;
+}
+.panel__title { margin: 0 0 var(--space-md); font-size: var(--font-size-lg); }
+
+.form {
+  display: grid; gap: var(--space-md);
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  align-items: start;
+}
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field label { font-size: var(--font-size-sm); font-weight: 600; }
+.field input {
+  padding: var(--space-sm) var(--space-md); border-radius: 8px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg); color: var(--color-text);
+  font-size: var(--font-size-base);
+}
+.field input:focus { outline: 2px solid var(--color-primary); }
+.input--error { border-color: var(--color-danger) !important; }
+.error { margin: 0; color: var(--color-danger); font-size: var(--font-size-sm); }
+
+.btn-primary {
+  align-self: end; padding: var(--space-sm) var(--space-lg);
+  border: none; border-radius: 8px; cursor: pointer; font-weight: 600;
+  background: var(--color-primary); color: #fff; font-size: var(--font-size-base);
+}
+.btn-primary:hover { background: var(--color-primary-dark); }
+
+.notification {
+  position: fixed; top: var(--space-lg); right: var(--space-lg); z-index: 100;
+  background: var(--color-success); color: #fff;
+  padding: var(--space-md) var(--space-lg); border-radius: var(--radius);
+  box-shadow: var(--shadow); font-weight: 600;
+  animation: slide-in 0.3s ease;
+}
+@keyframes slide-in {
+  from { transform: translateX(40px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.card__remove {
+  margin-top: auto; padding: var(--space-sm); border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--color-danger); background: transparent; color: var(--color-danger);
+  font-weight: 600;
+}
+.card__remove:hover { background: var(--color-danger); color: #fff; }

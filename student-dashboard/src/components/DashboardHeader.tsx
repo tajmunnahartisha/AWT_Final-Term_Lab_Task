@@ -1,4 +1,5 @@
 import StatBadge from './StatBadge'
+import { useTheme } from '../context/ThemeContext'
 
 interface DashboardHeaderProps {
   title: string
@@ -15,6 +16,8 @@ function DashboardHeader({
   avgGpa,
   favoritesCount = 0,
 }: DashboardHeaderProps) {
+  const { theme, toggleTheme } = useTheme()
+
   return (
     <header className="header">
       <div className="header__inner">
@@ -33,6 +36,9 @@ function DashboardHeader({
                 <li><a href="#reports">Reports</a></li>
               </ul>
             </nav>
+            <button className="theme-toggle" onClick={toggleTheme}>
+              {theme === 'light' ? '🌙 Dark' : '☀️ Light'}
+            </button>
           </div>
         </div>
 

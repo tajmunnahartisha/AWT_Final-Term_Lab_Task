@@ -1,9 +1,5 @@
+import { useStudents } from '../context/StudentContext'
 import type { SortKey } from '../types'
-
-interface SortControlsProps {
-  sortBy: SortKey
-  onSortChange: (key: SortKey) => void
-}
 
 const OPTIONS: { key: SortKey; label: string }[] = [
   { key: 'default', label: 'Default' },
@@ -11,7 +7,9 @@ const OPTIONS: { key: SortKey; label: string }[] = [
   { key: 'gpa', label: 'GPA (High–Low)' },
 ]
 
-function SortControls({ sortBy, onSortChange }: SortControlsProps) {
+function SortControls() {
+  const { sortBy, setSortBy } = useStudents()
+
   return (
     <div className="sort-controls">
       <span className="sort-controls__label">Sort:</span>
@@ -19,7 +17,7 @@ function SortControls({ sortBy, onSortChange }: SortControlsProps) {
         <button
           key={opt.key}
           className={`sort-btn ${sortBy === opt.key ? 'sort-btn--active' : ''}`}
-          onClick={() => onSortChange(opt.key)}
+          onClick={() => setSortBy(opt.key)}
         >
           {opt.label}
         </button>

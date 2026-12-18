@@ -1,16 +1,15 @@
-interface SearchBarProps {
-  value: string
-  onChange: (value: string) => void
-}
+import { useStudents } from '../context/StudentContext'
 
-function SearchBar({ value, onChange }: SearchBarProps) {
+function SearchBar() {
+  const { query, setQuery } = useStudents()
+
   return (
     <input
       type="text"
       className="search-bar"
       placeholder="🔍 Search by name or major..."
-      value={value}
-      onChange={(e) => onChange(e.target.value)}
+      value={query}
+      onChange={(e) => setQuery(e.target.value)}
     />
   )
 }
