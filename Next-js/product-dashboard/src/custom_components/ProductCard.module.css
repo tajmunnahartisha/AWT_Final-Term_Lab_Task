@@ -1,0 +1,8 @@
+.card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; padding: var(--space-lg); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08); display: flex; flex-direction: column; gap: var(--space-sm); }
+.name { margin: 0; font-size: var(--font-lg); }
+.category { color: var(--color-muted); font-size: var(--font-sm); }
+.description { margin: 0; color: var(--color-muted); }
+.row { display: flex; justify-content: space-between; }
+.status { font-size: var(--font-sm); font-weight: 600; }
+.active { color: #16a34a; }
+.inactiveText { color: #6b7280; }
